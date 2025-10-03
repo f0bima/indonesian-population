@@ -10,15 +10,15 @@ Project ini menggunakan BPS API sebagai sumber data. Data yang di gunakan adalah
 2. Menggunakan Chart js untuk menampilkan data dalam bentuk chart.
 3. Menampilkan data kedalam list
 4. Data bersumber dari BPS (dengan [API Key](https://webapi.bps.go.id/developer/))
-5. Jika poin 4 tidak bisa dilakukan, maka data bisa diimport ke dalam web dalam format excel sesuai file yang ada di [sini](https://www.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMyMwMDAw/jumlah-penduduk--laju-pertumbuhan-penduduk--distribusi-persentase-penduduk--kepadatan-penduduk--rasio-jenis-kelamin-penduduk-menurut-provinsi.html?year=2024)
-6. System bisa memilih jenis category data
-7. Terdapat fitur search yang akan memfilter list data, user bisa memilih apakah hasil filter akan diterapkan ke chart dengan mencetang checkbox
+5. Jika poin 4 tidak bisa dilakukan, maka data bisa diimport ke dalam web dalam format excel sesuai file yang ada [disini](https://www.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMyMwMDAw/jumlah-penduduk--laju-pertumbuhan-penduduk--distribusi-persentase-penduduk--kepadatan-penduduk--rasio-jenis-kelamin-penduduk-menurut-provinsi.html?year=2024)
+6. User bisa memilih jenis kategori data (default belum terpilih)
+7. Terdapat fitur search yang akan memfilter list data. User bisa memilih apakah hasil filter akan diterapkan ke chart dengan mencentang checkbox
 
 ## Running the Project Locally
 
 buat file `.env` dengan menyalin file [`sampleenv`](sampleenv), isi variable yang tersedia sesuai dengan data yang diperlukan<br>
 
-Install package untuk pertama kela
+Install package untuk pertama kali
 
 ```bash
 npm install
