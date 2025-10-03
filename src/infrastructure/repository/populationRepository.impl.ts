@@ -14,25 +14,35 @@ export const PopulationRepositoryImpl: IPopulationRepository = {
     data: TDataset[];
   }> => {
     return await BPSApi.get("").then((response) => {
-      if (response.data.status === "Error")
+      const status = response.data?.status;
+      const isError = status === "Error";
+
+      if (isError) {
         throw {
-          ...Error(response.data.status),
-          data: response.data.message,
+          ...Error(status),
+          data: response.data?.message,
         } as TApiError;
+      }
 
       const responseData = response.data.data.find((dt: TData) => dt.data);
 
-      // status": "Error
       const population: TPopulationModel[] =
         responseData.data as TPopulationModel[];
 
       const title = responseData.judul_tabel;
       const column = responseData.kolom as TColumn;
 
-      const categories = Object.keys(column as object).map((key) => ({
-        key,
-        label: column[key].nama_variabel,
-      }));
+      const categories = Object.keys(column as object).map((key) => {
+        const variable = column[key];
+        const satuan = variable?.satuan || variable?.unit_multiplier_desc || "";
+        const label = `${variable.nama_variabel} ${
+          satuan ? `(${satuan})` : ""
+        }`;
+        return {
+          key,
+          label,
+        };
+      });
 
       const data: TDataset[] = population.map((pp) => {
         const result: Record<string, number> = {};
@@ -50,7 +60,7 @@ export const PopulationRepositoryImpl: IPopulationRepository = {
           variables: result,
         };
       });
-      return { title, categories, data: data };
+      return { title, categories, data };
     });
   },
 };

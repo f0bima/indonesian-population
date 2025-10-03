@@ -27,11 +27,11 @@ const ImportExcelFile = () => {
   };
   return (
     <div className="flex flex-col gap-4">
-      <label className="font-bold">Upload Excel File:</label>
+      <h2>Upload Excel File</h2>
       <input
         type="file"
         accept=".xls, .xlsx"
-        className="rounded-xl border px-4 py-2"
+        className="rounded-xl border px-4 py-2 cursor-pointer"
         onChange={onFileSelected}
       />
     </div>

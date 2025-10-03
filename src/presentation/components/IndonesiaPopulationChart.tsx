@@ -66,6 +66,7 @@ const IndonesiaPopulationChart = (props: Props) => {
         stacked: true,
       },
     },
+    hoverBackgroundColor: "#fff",
   };
 
   const data: ChartData<"bar", number[], string> = {

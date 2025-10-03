@@ -1,15 +1,17 @@
+import type { ChartDataset } from "chart.js";
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 import { PopulationRepositoryImpl } from "./infrastructure/repository/populationRepository.impl";
+import ApplyFilterToChartCheckbox from "./presentation/components/ApplyFilterToChartCheckbox";
 import CategoryFilter from "./presentation/components/CategoryFilter";
+import DownloadExcelFile from "./presentation/components/DownloadExcelFile";
 import ImportExcelFile from "./presentation/components/ImportExcelFile";
 import IndonesiaPopulationChart from "./presentation/components/IndonesiaPopulationChart";
 import ProvinciesPopulations from "./presentation/components/ProvinciesPopulations";
+import RegisterApiKey from "./presentation/components/RegisterApiKey";
+import SearchProvinci from "./presentation/components/SearchProvinci";
 import { useCategoryContext } from "./presentation/context/category.context";
 import { useDatasetContext } from "./presentation/context/dataset.context";
-import SearchProvinci from "./presentation/components/SearchProvinci";
-import ApplyFilterToChartCheckbox from "./presentation/components/ApplyFilterToChartCheckbox";
-import DownloadExcelFile from "./presentation/components/DownloadExcelFile";
 
 function App() {
   const {
@@ -38,14 +40,21 @@ function App() {
 
   const datasetCategories = useMemo(() => {
     if (!categories) return [];
-    const barColors = ["#4e79a7", "#f28e2b", "#e15759", "#76b7b2", "#59a14f"];
+    const barColors = [
+      { backgroundColor: "#4e79a7", hoverBackgroundColor: "#FF4500" },
+      { backgroundColor: "#f28e2b", hoverBackgroundColor: "#32CD32" },
+      { backgroundColor: "#e15759", hoverBackgroundColor: "#FFD700" },
+      { backgroundColor: "#76b7b2", hoverBackgroundColor: "#FF6347" },
+      { backgroundColor: "#59a14f", hoverBackgroundColor: "#FF1493" },
+    ];
+
     return categories.map((category, i) => ({
       ...category,
       color: barColors[i],
     }));
   }, [categories]);
 
-  const graphicDataSet = useMemo(() => {
+  const graphicDataSet = useMemo<ChartDataset<"bar", number[]>[]>(() => {
     if (!selectedCategory) return [];
 
     const label = selectedCategory?.label;
@@ -53,7 +62,7 @@ function App() {
       provinciesPopulation?.map((dt) => dt.variables[selectedCategory.key]) ??
       [];
 
-    const backgroundColor = datasetCategories.find(
+    const barColors = datasetCategories.find(
       (ds) => ds.key === selectedCategoryKey
     )?.color;
 
@@ -62,7 +71,7 @@ function App() {
         label,
         data: labelData,
         stack: label,
-        backgroundColor,
+        ...barColors,
       },
     ];
   }, [
@@ -103,9 +112,7 @@ function App() {
       <div className="grow overflow-y-auto py-12">
         <div className="flex flex-col gap-10 w-full px-4">
           <div className="w-full">
-            {title ? (
-              <h1 className="text-2xl font-semibold w-full ">{title}</h1>
-            ) : null}
+            {title ? <h1 className="w-full ">{title}</h1> : null}
           </div>
 
           {error ? (
@@ -123,7 +130,7 @@ function App() {
         </div>
       </div>
       <div className="w-96 h-full p-4 flex flex-col gap-4 shadow-xl flex-none">
-        {/* FIXME: LINK TO REGISTER API KEY */}
+        <RegisterApiKey />
         <DownloadExcelFile />
         <ImportExcelFile />
       </div>

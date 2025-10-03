@@ -13,4 +13,6 @@ const ApplyFilterToChartCheckbox = forwardRef<HTMLInputElement, Props>(
   }
 );
 
+ApplyFilterToChartCheckbox.displayName = "ApplyFilterToChartCheckbox";
+
 export default ApplyFilterToChartCheckbox;

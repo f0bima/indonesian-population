@@ -44,7 +44,11 @@ export const PopulationExcelRepositoryImpl = (
           const result: Record<string, number> = {};
 
           for (const key in variables) {
-            if (Object.prototype.hasOwnProperty.call(variables, key)) {
+            const isVariableExist = Object.prototype.hasOwnProperty.call(
+              variables,
+              key
+            );
+            if (isVariableExist) {
               result[key] = variables[key] as number;
             }
           }

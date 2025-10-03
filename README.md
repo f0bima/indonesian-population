@@ -1,73 +1,44 @@
-# React + TypeScript + Vite
+# Grafik Indonesia Tahun 2024
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Studi Kasus
 
-Currently, two official plugins are available:
+Project ini menggunakan BPS API sebagai sumber data. Data yang di gunakan adalah data [Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk, Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi, 2024](https://www.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMyMwMDAw/jumlah-penduduk--laju-pertumbuhan-penduduk--distribusi-persentase-penduduk--kepadatan-penduduk--rasio-jenis-kelamin-penduduk-menurut-provinsi.html?year=2024). Dimana untuk mengakses api tersebut memerlukan API Key. Tetapi project ini juga menyediakan fitur untuk membaca data dari excel jika kesulitan untuk mendapatkan API Key. Dimana file tersebut bisa di dapatkan di web tersebut.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Requirement
 
-## React Compiler
+1. Project ini menggukan react js + vite
+2. Menggunakan Chart js untuk menampilkan data dalam bentuk chart.
+3. Menampilkan data kedalam list
+4. Data bersumber dari BPS (dengan [API Key](https://webapi.bps.go.id/developer/))
+5. Jika poin 4 tidak bisa dilakukan, maka data bisa diimport ke dalam web dalam format excel sesuai file yang ada di [sini](https://www.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMyMwMDAw/jumlah-penduduk--laju-pertumbuhan-penduduk--distribusi-persentase-penduduk--kepadatan-penduduk--rasio-jenis-kelamin-penduduk-menurut-provinsi.html?year=2024)
+6. System bisa memilih jenis category data
+7. Terdapat fitur search yang akan memfilter list data, user bisa memilih apakah hasil filter akan diterapkan ke chart dengan mencetang checkbox
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Running the Project Locally
 
-## Expanding the ESLint configuration
+buat file `.env` dengan menyalin file [`sampleenv`](sampleenv), isi variable yang tersedia sesuai dengan data yang diperlukan<br>
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Install package untuk pertama kela
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+# or
+yarn install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Untuk memulai development server:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
+# or
+yarn dev
 ```
+
+Secara default, project akan berjalan di:
+
+```bash
+http://localhost:5173
+```
+
+> Anda dapat mengubah port lewat vite.config.ts or dengan menjalankan:
+> `npx vite --port=4000`

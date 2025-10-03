@@ -15,14 +15,20 @@ const ProvinciesPopulations = forwardRef<HTMLDivElement, Props>(
           <div key={i} className="border-b py-2 border-b-gray-300">
             <h3 className="font-bold text-lg">{dt.province}</h3>
             <ul className="space-y-2">
-              {categories?.map((category) => (
-                <div key={category.key}>
-                  <span className="text-gray-500">{category.label}</span>:{" "}
-                  <span className="font-semibold">
-                    {dt.variables[category.key]}
-                  </span>
-                </div>
-              ))}
+              {categories?.map((category) => {
+                return (
+                  <div key={category.key}>
+                    <span
+                      className="text-gray-500"
+                      dangerouslySetInnerHTML={{ __html: category.label }}
+                    />
+                    :{" "}
+                    <span className="font-semibold">
+                      {dt.variables[category.key]}
+                    </span>
+                  </div>
+                );
+              })}
             </ul>
           </div>
         ))}
